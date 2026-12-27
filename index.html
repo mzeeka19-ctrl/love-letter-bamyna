@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbe8ee">
+  <title>A Little Letter for Bamyna ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap');
+    :root{--pink:#f6dce5;--pink2:#fbeef2;--rose:#bd718b;--ink:#72505c;--paper:#fffaf7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 15%,#fff9fb 0 8%,transparent 30%),linear-gradient(135deg,#f9e8ee,#f4dce6 55%,#fceff2);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#c98ca1 .7px,transparent .7px);background-size:16px 16px}
+    .wrap{width:min(920px,92%);margin:auto;padding:42px 0 60px;position:relative}
+    .top{text-align:center;margin-bottom:28px}
+    .eyebrow{letter-spacing:.25em;text-transform:uppercase;font-size:.66rem;color:#ad7589}
+    h1{font:500 clamp(2.3rem,7vw,4.1rem) 'Great Vibes',cursive;margin:8px 0 2px;color:#a95f7a}
+    .subtitle{font:italic 1.08rem 'Cormorant Garamond',serif;color:#987180}
+    .stage{display:grid;place-items:center;min-height:390px;perspective:1100px}
+    .envelope-button{border:0;background:none;padding:0;cursor:pointer;width:min(440px,92vw);height:285px;position:relative;filter:drop-shadow(0 18px 22px #9d63742c);transition:transform .3s}
+    .envelope-button:hover{transform:translateY(-5px)}
+    .env-back{position:absolute;inset:0;background:#e9b9ca;border-radius:12px}
+    .env-paper{position:absolute;left:8%;right:8%;height:86%;bottom:5%;background:var(--paper);border-radius:7px;transition:transform .8s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}
+    .env-paper span{font:italic 1.35rem 'Cormorant Garamond',serif;color:#b16e87}
+    .flap{position:absolute;inset:0 0 auto;height:62%;background:#f1cbd7;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:4;filter:brightness(.98)}
+    .front{position:absolute;inset:0;background:#f5d6e0;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3;border-radius:12px}
+    .front:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#eabccc 50%,transparent 50.5%),linear-gradient(35deg,transparent 49.5%,#eabccc 50%,transparent 50.5%)}
+    .seal{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#bd718b;color:#fff;display:grid;place-items:center;font-size:1.45rem;box-shadow:0 4px 10px #9d526a44}
+    .hint{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#a87588;margin-top:-12px}
+    .opened .flap{transform:rotateX(180deg);z-index:1}
+    .opened .env-paper{transform:translateY(-115px);transition-delay:.15s}
+    .letter{display:none;background:rgba(255,250,247,.94);border:1px solid #efd5de;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 18px 50px #9d63741c;max-width:720px;margin:10px auto 34px;position:relative}
+    .letter.show{display:block;animation:rise .8s both}
+    @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    .letter-kicker{text-align:center;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#b17a8d}
+    .letter h2{text-align:center;font:500 clamp(2rem,6vw,3rem) 'Great Vibes',cursive;color:#a95f7a;margin:10px 0 22px}
+    .letter p{font:1.15rem/1.75 'Cormorant Garamond',serif;color:#765865;margin:0 0 14px}
+    .sign{text-align:right;font:1.65rem 'Great Vibes',cursive;color:#ae6d85;margin-top:22px}
+    .gallery-title{text-align:center;font:italic 1.6rem 'Cormorant Garamond',serif;margin:42px 0 20px;color:#a5687f}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:700px;margin:auto}
+    .polaroid{background:#fffdfb;padding:10px 10px 32px;box-shadow:0 8px 20px #9d63741c;transform:rotate(var(--tilt));transition:transform .25s}
+    .polaroid:hover{transform:rotate(0) translateY(-6px)}
+    .photo{aspect-ratio:4/5;background:linear-gradient(145deg,#f5d9e3,#fff1f4 55%,#eac4d1);display:grid;place-items:center;overflow:hidden;color:#b17a8d;font:italic 1rem 'Cormorant Garamond',serif;text-align:center}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .caption{text-align:center;font:italic 1.05rem 'Cormorant Garamond',serif;margin-top:10px;color:#9b6a7d}
+    .music{text-align:center;margin:36px 0 12px}
+    .music button,.replay{border:1px solid #dbaebe;background:#fff8fa;color:#a5677e;border-radius:999px;padding:11px 18px;font:500 .8rem 'DM Sans',sans-serif;cursor:pointer}
+    .music button:hover,.replay:hover{background:#f8e3ea}
+    .music small{display:block;margin-top:9px;color:#a17b89;font-size:.7rem}
+    footer{text-align:center;margin-top:38px;font:italic 1.1rem 'Cormorant Garamond',serif;color:#aa7b8b}
+    .heart{position:fixed;bottom:-30px;color:#d58ca5;opacity:0;pointer-events:none;animation:floatUp 7s linear forwards;z-index:0}
+    @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.55}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+    .replay{display:block;margin:22px auto 0}
+    @media(max-width:600px){.wrap{padding-top:30px}.stage{min-height:320px}.envelope-button{height:225px}.gallery{gap:10px}.polaroid{padding:7px 7px 25px}.caption{font-size:.88rem}.letter p{font-size:1.08rem}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="eyebrow">sealed with love · just for you</div>
+      <h1>A little letter</h1>
+      <div class="subtitle">a tiny corner of the world, made for Bamyna ♡</div>
+    </header>
+
+    <section class="stage" aria-label="Amplop surat">
+      <button class="envelope-button" id="envelope" aria-label="Buka surat untuk Bamyna">
+        <div class="env-back"></div>
+        <div class="env-paper"><span>for you, with love ♡</span></div>
+        <div class="flap"></div>
+        <div class="front"></div>
+        <div class="seal">♡</div>
+      </button>
+    </section>
+    <div class="hint" id="hint">tap the envelope to open</div>
+
+    <article class="letter" id="letter">
+      <div class="letter-kicker">a note from my heart</div>
+      <h2>Dear Bamyna,</h2>
+      <p>Hi, Bamyna. I made this little place just for you. It may be a simple page, but every little detail is here to remind you that you are someone worth appreciating.</p>
+      <p>I don't know how to put every feeling into perfect words, but I hope you know that having you around makes ordinary days feel a little more special. Thank you for being you, for the little moments, and for the happiness you bring without even trying.</p>
+      <p>So whenever the day feels a little too much, come back to this letter and remember: someone is wishing you soft days, warm smiles, and all the good things this world can offer.</p>
+      <p>Take care, okay? You deserve the gentlest kind of love and every beautiful thing waiting ahead.</p>
+      <div class="sign">with lots of love, ♡</div>
+    </article>
+
+    <section id="memories">
+      <h3 class="gallery-title">little pieces of us ♡</h3>
+      <div class="gallery">
+        <div class="polaroid" style="--tilt:-3deg"><div class="photo"><span>add your photo<br>01</span></div><div class="caption">a lovely moment</div></div>
+        <div class="polaroid" style="--tilt:2deg"><div class="photo"><span>add your photo<br>02</span></div><div class="caption">one to remember</div></div>
+        <div class="polaroid" style="--tilt:-1deg"><div class="photo"><span>add your photo<br>03</span></div><div class="caption">my favorite view</div></div>
+      </div>
+    </section>
+
+    <div class="music">
+      <button id="musicBtn">♫ play our little song</button>
+      <small>Tambahkan file musik bernama <b>music.mp3</b> ke folder yang sama dengan file ini.</small>
+      <audio id="bgMusic" src="music.mp3" loop></audio>
+    </div>
+    <button class="replay" id="replay">close the letter ↺</button>
+    <footer>made with a little extra love, just for Bamyna ♡</footer>
+  </main>
+  <script>
+    const envelope=document.getElementById('envelope');
+    const letter=document.getElementById('letter');
+    const hint=document.getElementById('hint');
+    let isOpen=false;
+    envelope.addEventListener('click',()=>{
+      isOpen=!isOpen;
+      envelope.classList.toggle('opened',isOpen);
+      letter.classList.toggle('show',isOpen);
+      hint.textContent=isOpen?'a little message, just for you':'tap the envelope to open';
+      if(isOpen) setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'start'}),350);
+    });
+    document.getElementById('replay').addEventListener('click',()=>{
+      isOpen=false;envelope.classList.remove('opened');letter.classList.remove('show');
+      hint.textContent='tap the envelope to open';
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    const audio=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicBtn');
+    musicBtn.addEventListener('click',async()=>{
+      try{if(audio.paused){await audio.play();musicBtn.textContent='♫ pause the music'}else{audio.pause();musicBtn.textContent='♫ play our little song'}}
+      catch(e){musicBtn.textContent='♫ add music.mp3 first';}
+    });
+    function makeHeart(){
+      const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','ღ'][Math.floor(Math.random()*3)];
+      h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*18)+'px';
+      h.style.animationDuration=(5+Math.random()*4)+'s';document.body.appendChild(h);
+      setTimeout(()=>h.remove(),9500);
+    }
+    setInterval(makeHeart,850);
+  </script>
+</body>
+</html>
